@@ -21,6 +21,7 @@
 ## Parámetros específicos de cada método:
 ### Bisección
 * xf: límite superior del intervalo a evaluar.
+
 ### Regla Falsa 
 * xf: límite superior del intervalo a evaluar.
 ### Punto Fijo
