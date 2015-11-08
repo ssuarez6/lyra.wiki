@@ -51,10 +51,12 @@ Todos los métodos poseen una estructura de salida estándar, si embargo sus par
 ### Ejemplos
 Para el envío de datos se utilizó la extensión de Chrome **Postman**
 
-* Bisección:
-Request:
+* Bisección
+
+**Request**
 ![](https://copy.com/GT7gVfEtQLaEk2Mp)
-Salida:
+**Salida**
+
 {
   "error": 0.0000000023283064365,
   "message": "-1.99999999721 is a possible root with a error of 2.32830643654e-09",
