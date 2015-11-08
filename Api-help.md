@@ -46,7 +46,35 @@
 * xf: límite superior del intervalo con el cuál se inicia la ejecución del método.
 
 ## Salidas
-Todos los métodos poseen una estructura de salida estándar, si embargo sus parámetros de salida pueden cambiar.
+Todos los métodos poseen una estructura de salida estándar, si embargo sus parámetros de salida pueden cambiar.A continuación se muestran las salidas generales:
+
+* status: puede ser **FAIL** o **SUCCES**
+
+Una salida para un status **FAIL** es siempre _{'status': "FAIL", 'message': "Posible causa del error"}_
+
+           * Los métodos Newton y secante poseen una salida diferente para este estatus:
+
+               Secante: {'status': "FAIL", 'message':'There is a possible multiple root',
+                'error':error,'table':table, 'stopBy':'derivate'}
+               
+               Newton: {'status': "FAIL", 'message': ##+" is a root with a possible multiple root", 'xn' : ##,'error':error,'table':table, 'stopBy':'derivate'}
+
+Una salida para un status **SUCCES** varía dependiendo el método, a continuación se describirán los parámetros generales. Los cambios de método a método son muy pequeños y por lo general cambia la manera de referirse a la raiz (Xn, Xm, etc)... Para mayor información sobre los valores que retorna ver la implementación de cada método, por favor avisar de cualquier modificación que se le realice a estos archivos o al archivo rest.py.
+
+* message: mensaje con la descripción de la salida del método.
+* stopBy: Este es muy importante, indica la causa de parada del algoritmo. Las opciones son:
+               * iter: excedió el número máximo de iteraciones.
+               * tol: El error se hizo menor a la tolerancia.
+               * derivate: la derivada se hizo 0.
+               * xm: xm, xn, x_n, o cualquiera que sea el valor sobre el que se están realizando los cálculos para encontrar la raíz se hizo 0 (computacional) así que se encontró la raiz.
+       
+* table: contiene los resultados de las iteraciones ordenados para poder dibujar la tabla (cambia levemente dependiendo del método que se esté ejecutando):
+
+                 * iter: cantidad de iteraciones ejecutadas.
+                 * error: lista de errores de cada iteración.
+                 * xn (xm, x_n, etc): lista de xn calculdos en cada iteración (es el valor que converge a 0).
+                * xi, ys, xf y otros son parámetros exclusivos de algunos métodos (ver abajo en los ejemplos de las salidas).
+                      
 
 ### Ejemplos
 Para el envío de datos se utilizó la extensión de Chrome **Postman**
@@ -195,5 +223,3 @@ Para el envío de datos se utilizó la extensión de Chrome **Postman**
   },
   "xm": -1.9999999972060323
 }
-
-
