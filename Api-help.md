@@ -3,12 +3,19 @@
 * La URL es: _/api/rootmethods/_
 * Todos las peticiones deben ser de tipo **POST**.
 * para indicar qué método se va a ejecutar, poner en el parámetro **method** cualquiera de las siguientes opciones:
+
          * incremental
+
          * bisection
+
          * regula_falsi
+
          * fixed_point
+
          * multiple_root
+
          * newton
+
          * secant 
 
 ## Parámetros generales:
